@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Blind Spots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-badge">LIVE</div>
+    <h1>Campus <span class="accent">Blind Spots</span></h1>
+    <p class="subtitle">Making invisible student struggles visible.</p>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-box" data-index="0">
+      <div class="stat-glow"></div>
+      <div class="stat-icon">📌</div>
+      <h3 id="totalCount">0</h3>
+      <p>Total Issues</p>
+    </div>
+    <div class="stat-box" data-index="1">
+      <div class="stat-glow"></div>
+      <div class="stat-icon">🔴</div>
+      <h3 id="ignoredCount">0</h3>
+      <p>Ignored</p>
+    </div>
+    <div class="stat-box" data-index="2">
+      <div class="stat-glow"></div>
+      <div class="stat-icon">🎭</div>
+      <h3 id="emotionStat">—</h3>
+      <p>Top Emotion</p>
+    </div>
+  </div>
+
+  <!-- TOP GRID -->
+  <div class="top-grid">
+
+    <!-- FORM -->
+    <div class="card form-card">
+      <div class="card-label">SUBMIT</div>
+      <h2>Report an Issue</h2>
+
+      <div class="field-group">
+        <label>What's the issue?</label>
+        <input type="text" id="issueInput" placeholder="Describe what's being ignored…" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Category</label>
+          <div class="select-wrap">
+            <select id="category">
+              <option>Mess</option>
+              <option>Academics</option>
+              <option>Hostel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Visibility</label>
+          <div class="select-wrap">
+            <select id="visibility">
+              <option value="ignored">Ignored 🔴</option>
+              <option value="known">Known 🟡</option>
+              <option value="common">Common 🟢</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Emotion</label>
+        <div class="emotion-toggle">
+          <button class="emo-btn active" data-val="😡" onclick="setEmotion(this)">😡 Frustrated</button>
+          <button class="emo-btn" data-val="😕" onclick="setEmotion(this)">😕 Confused</button>
+          <button class="emo-btn" data-val="🙂" onclick="setEmotion(this)">🙂 Okay</button>
+        </div>
+        <input type="hidden" id="emotion" value="😡">
+      </div>
+
+      <button class="submit-btn" onclick="addIssue()">
+        <span class="btn-text">Add Issue</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="card insights-card" id="insights">
+      <div class="card-label">INSIGHTS</div>
+      <h2>Intelligence Report</h2>
+      <div class="empty-insight">
+        <div class="empty-icon">🔭</div>
+        <p>Submit issues to unlock insights</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FILTER -->
+  <div class="filters">
+    <span class="filter-label">FILTER</span>
+    <button class="filter-btn active" onclick="filterIssues('all', this)">All</button>
+    <button class="filter-btn" onclick="filterIssues('ignored', this)">🔴 Ignored</button>
+    <button class="filter-btn" onclick="filterIssues('known', this)">🟡 Known</button>
+    <button class="filter-btn" onclick="filterIssues('common', this)">🟢 Common</button>
+  </div>
+
+  <!-- ISSUE GRID -->
+  <div id="issueList" class="issue-grid"></div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-orb"></div>
+    <p>✨ No voices yet. Be the first to speak up.</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
